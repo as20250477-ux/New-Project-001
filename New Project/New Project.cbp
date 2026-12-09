@@ -1,12 +1,31 @@
-<!DOCTYPE html>
-<html>
-<head><title>Electricity Bill Calculator</title></head>
-<body>
-  <h2>Electricity Bill Calculator</h2>
-  <form action="bill.php" method="POST">
-    Customer Name: <input type="text" name="customer_name" required><br><br>
-    Units Consumed (kWh): <input type="number" name="units" min="0" required><br><br>
-    <button type="submit">Calculate Bill</button>
-  </form>
-</body>
-</html>
+<?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $name  = htmlspecialchars($_POST['customer_name']);
+    $units = floatval($_POST['units']);
+    $fixed = 400.00;
+
+    if ($units < 0) {
+        echo "<h3 style='color:red;'>Error: Units cannot be negative!</h3>";
+    } else {
+        if ($units <= 30) {
+            $energy = $units * 10;
+        } elseif ($units <= 60) {
+            $energy = (30 * 10) + (($units - 30) * 20);
+        } else {
+            $energy = (30 * 10) + (30 * 20) + (($units - 60) * 35);
+        }
+
+        $total = $energy + $fixed;
+
+        echo "<h2>Electricity Bill</h2>";
+        echo "<p><strong>Customer:</strong> $name</p>";
+        echo "<p><strong>Units Consumed:</strong> $units kWh</p>";
+        echo "<p><strong>Energy Charge:</strong> Rs. " . number_format($energy, 2) . "</p>";
+        echo "<p><strong>Fixed Charge:</strong> Rs. " . number_format($fixed, 2) . "</p>";
+        echo "<p><strong>Total Payable:</strong> Rs. " . number_format($total, 2) . "</p>";
+    }
+    echo "<br><a href='index.html'>Calculate Again</a>";
+} else {
+    echo "Invalid request method.";
+}
+?>
