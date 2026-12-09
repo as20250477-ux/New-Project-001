@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html>
-<head><title>Add Book</title></head>
+<head><title>BMI Calculator</title></head>
 <body>
-  <h2>Add New Book</h2>
-  <form action="insert_book.php" method="POST">
-    Title: <input type="text" name="title" required><br><br>
-    Author: <input type="text" name="author" required><br><br>
-    Price: <input type="number" name="price" step="0.01" min="0" required><br><br>
-    <button type="submit">Save Book</button>
+  <h2>BMI Calculator</h2>
+  <form action="calculate.php" method="POST">
+    Student Name: <input type="text" name="student_name" required><br><br>
+    Weight (kg): <input type="number" name="weight" step="0.1" required><br><br>
+    Height (m): <input type="number" name="height" step="0.01" required><br><br>
+    <button type="submit">Calculate BMI</button>
   </form>
 </body>
 </html>
