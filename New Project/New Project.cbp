@@ -1,31 +1,18 @@
-<?php
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $name  = htmlspecialchars($_POST['customer_name']);
-    $units = floatval($_POST['units']);
-    $fixed = 400.00;
+<!DOCTYPE html>
+<html>
+<head><title>Module Enrollment</title></head>
+<body>
+  <h2>Semester Module Enrollment</h2>
+  <form action="summary.php" method="POST">
+    Student Index Number: <input type="text" name="index_no" required><br><br>
 
-    if ($units < 0) {
-        echo "<h3 style='color:red;'>Error: Units cannot be negative!</h3>";
-    } else {
-        if ($units <= 30) {
-            $energy = $units * 10;
-        } elseif ($units <= 60) {
-            $energy = (30 * 10) + (($units - 30) * 20);
-        } else {
-            $energy = (30 * 10) + (30 * 20) + (($units - 60) * 35);
-        }
+    <p>Select Modules:</p>
+    <input type="checkbox" name="subjects[]" value="CSC 1051 - Full-Stack Lab"> CSC 1051 - Full-Stack Lab<br>
+    <input type="checkbox" name="subjects[]" value="CSC 1012 - Programming"> CSC 1012 - Programming<br>
+    <input type="checkbox" name="subjects[]" value="CSC 1052 - Database Systems"> CSC 1052 - Database Systems<br>
+    <input type="checkbox" name="subjects[]" value="MAT 1011 - Calculus"> MAT 1011 - Calculus<br><br>
 
-        $total = $energy + $fixed;
-
-        echo "<h2>Electricity Bill</h2>";
-        echo "<p><strong>Customer:</strong> $name</p>";
-        echo "<p><strong>Units Consumed:</strong> $units kWh</p>";
-        echo "<p><strong>Energy Charge:</strong> Rs. " . number_format($energy, 2) . "</p>";
-        echo "<p><strong>Fixed Charge:</strong> Rs. " . number_format($fixed, 2) . "</p>";
-        echo "<p><strong>Total Payable:</strong> Rs. " . number_format($total, 2) . "</p>";
-    }
-    echo "<br><a href='index.html'>Calculate Again</a>";
-} else {
-    echo "Invalid request method.";
-}
-?>
+    <button type="submit">Confirm Enrollment</button>
+  </form>
+</body>
+</html>
