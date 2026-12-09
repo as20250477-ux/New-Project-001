@@ -1,18 +1,28 @@
-<!DOCTYPE html>
-<html>
-<head><title>Module Enrollment</title></head>
-<body>
-  <h2>Semester Module Enrollment</h2>
-  <form action="summary.php" method="POST">
-    Student Index Number: <input type="text" name="index_no" required><br><br>
+<?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $index = htmlspecialchars($_POST['index_no']);
 
-    <p>Select Modules:</p>
-    <input type="checkbox" name="subjects[]" value="CSC 1051 - Full-Stack Lab"> CSC 1051 - Full-Stack Lab<br>
-    <input type="checkbox" name="subjects[]" value="CSC 1012 - Programming"> CSC 1012 - Programming<br>
-    <input type="checkbox" name="subjects[]" value="CSC 1052 - Database Systems"> CSC 1052 - Database Systems<br>
-    <input type="checkbox" name="subjects[]" value="MAT 1011 - Calculus"> MAT 1011 - Calculus<br><br>
+    if (!empty($_POST['subjects'])) {
+        $subjects = $_POST['subjects'];
+        $count    = count($subjects);
+        $feePer   = 2500.00;
+        $total    = $count * $feePer;
 
-    <button type="submit">Confirm Enrollment</button>
-  </form>
-</body>
-</html>
+        echo "<h2>Enrollment Summary</h2>";
+        echo "<p><strong>Index Number:</strong> $index</p>";
+        echo "<p><strong>Selected Modules:</strong></p>";
+        echo "<ul>";
+        foreach ($subjects as $subject) {
+            echo "<li>" . htmlspecialchars($subject) . "</li>";
+        }
+        echo "</ul>";
+        echo "<p><strong>Total Modules:</strong> $count</p>";
+        echo "<p><strong>Total Lab Fee:</strong> Rs. " . number_format($total, 2) . "</p>";
+    } else {
+        echo "<h3 style='color:red;'>Error: Please select at least one module!</h3>";
+    }
+    echo "<br><a href='enroll.html'>Back</a>";
+} else {
+    echo "Invalid request method.";
+}
+?>
